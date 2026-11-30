@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171307">
+  <title>بنك أسئلة MCQ الطبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#171307;--panel:#494744;--gold:#b99a55;--gold2:#e0c783;--cream:#f3ead5;--muted:#c1b8a4;--green:#1e624b;--red:#8f3333}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:'Cairo',system-ui,sans-serif;color:var(--cream);background:radial-gradient(ellipse at 50% 15%,#453619 0,#241c0c 42%,#151106 100%);background-attachment:fixed}
+    button,input{font:inherit} button{cursor:pointer}
+    .wrap{max-width:980px;margin:auto;padding:26px 18px 55px}
+    header{text-align:center;padding:20px 0 28px}
+    .mark{width:76px;height:76px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(145deg,#173f34,#0d211c);box-shadow:0 0 0 5px #b99a5522;font-size:36px}
+    h1{font-size:clamp(25px,5vw,40px);margin:0;color:#f3e7cb;font-weight:800} .sub{color:var(--muted);margin:5px 0 0}
+    .eyebrow{color:var(--gold2);font-size:13px;letter-spacing:2px;margin-bottom:7px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .tile{border:1px solid #a58b4b66;border-radius:28px;background:linear-gradient(145deg,#55524d,#393733);min-height:148px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 28px #0004;transition:.2s}
+    .tile:hover{transform:translateY(-3px);border-color:var(--gold2)} .tile .ico{font-size:30px;margin-bottom:7px}.tile strong{font-size:23px}.tile small{color:#d1c8b8;font-size:15px;margin-top:4px}
+    .panel{background:#30291bdf;border:1px solid #b99a554d;border-radius:22px;padding:22px;box-shadow:0 14px 35px #0005}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .btn{border:1px solid var(--gold);border-radius:14px;padding:11px 18px;background:#554522;color:#fff1d1;font-weight:700}
+    .btn.primary{background:linear-gradient(135deg,#b18e43,#80652e);color:#171307}.btn.ghost{background:transparent}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .hidden{display:none!important}
+    .field{display:flex;align-items:center;gap:9px;color:var(--muted)}.field input{width:76px;background:#19160f;border:1px solid #8d7747;border-radius:10px;color:white;padding:8px;text-align:center}
+    .stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#17140f;border:1px solid #79643c;border-radius:99px;padding:7px 13px;color:#e8d8b4;font-weight:700}
+    .progress{height:8px;background:#17140f;border-radius:9px;overflow:hidden;margin:15px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8b6a2c,#e0c783);transition:width .2s}
+    .qnum{color:var(--gold2);font-weight:700}.question{font-size:21px;line-height:1.8;margin:10px 0 20px}
+    .options{display:grid;gap:11px}.option{width:100%;text-align:right;padding:14px 16px;border:1px solid #766344;border-radius:14px;background:#48443e;color:#fff0d2;line-height:1.7}
+    .option:hover:not(:disabled){border-color:var(--gold2);background:#5a503c}.option.selected{border-color:var(--gold2);background:#625333}.option.correct{border-color:#65b995;background:#174a39}.option.wrong{border-color:#d37a7a;background:#642d2d}
+    .explain{margin-top:17px;padding:15px;border-radius:14px;background:#17150f;border-right:4px solid var(--gold);line-height:1.8;color:#e6ddca}.explain strong{color:var(--gold2)}
+    .actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+    .result{text-align:center}.score{font-size:54px;font-weight:800;color:var(--gold2);margin:10px 0}.review{margin-top:22px;text-align:right;display:grid;gap:12px}.review-item{padding:14px;border:1px solid #766344;border-radius:14px;background:#393226}.review-item p{margin:7px 0;color:#d5cbb7}
+    footer{text-align:center;color:#958b76;font-size:12px;margin-top:32px}
+    @media(max-width:520px){.wrap{padding:14px 12px 35px}.tile{min-height:125px}.panel{padding:16px}.question{font-size:18px}.toolbar{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark">⚕</div>
+      <div class="eyebrow">MEDICAL QUESTION BANK</div>
+      <h1 id="siteTitle">بنك أسئلة MCQ</h1>
+      <p class="sub" id="siteSubtitle">اختر المحاضرة لبدء الاختبار</p>
+    </header>
+
+    <section id="home">
+      <div class="grid" id="lectureGrid"></div>
+      <footer>صُمّم للمراجعة والاختبارات الطبية</footer>
+    </section>
+
+    <section id="setup" class="panel hidden">
+      <div class="toolbar">
+        <button class="btn ghost" id="backHome">← الرئيسية</button>
+        <span class="pill" id="setupLecture"></span>
+      </div>
+      <h2>إعداد الاختبار</h2>
+      <p class="sub">سيتم خلط ترتيب الأسئلة تلقائياً. يمكنك تحديد الوقت وعدد الأسئلة.</p>
+      <div class="toolbar" style="margin-top:20px">
+        <label class="field">عدد الأسئلة <input id="countInput" type="number" min="1" value="10"></label>
+        <label class="field">الوقت بالدقائق <input id="minutesInput" type="number" min="1" value="15"></label>
+      </div>
+      <button class="btn primary" id="startBtn">ابدأ الاختبار</button>
+    </section>
+
+    <section id="quiz" class="panel hidden">
+      <div class="toolbar">
+        <button class="btn ghost" id="quitBtn">إنهاء الاختبار</button>
+        <div class="stats"><span class="pill" id="counter">1 / 10</span><span class="pill" id="timer">15:00</span></div>
+      </div>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="question" id="questionText"></div>
+      <div class="options" id="options"></div>
+      <div id="explanation" class="explain hidden"></div>
+      <div class="actions">
+        <button class="btn ghost" id="prevBtn">السابق</button>
+        <button class="btn primary" id="nextBtn" disabled>التالي</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="result">
+        <div class="eyebrow">نتيجة الاختبار</div>
+        <h2>أحسنت! انتهى الاختبار</h2>
+        <div class="score" id="scoreText">0%</div>
+        <div class="stats" style="justify-content:center">
+          <span class="pill" id="correctText"></span><span class="pill" id="wrongText"></span><span class="pill" id="timeText"></span>
+        </div>
+        <div class="actions" style="justify-content:center">
+          <button class="btn primary" id="retryBtn">اختبار جديد</button>
+          <button class="btn ghost" id="homeBtn">الرئيسية</button>
+        </div>
+      </div>
+      <div class="review" id="review"></div>
+    </section>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
